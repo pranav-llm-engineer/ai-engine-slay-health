@@ -11,6 +11,11 @@ class RiskTier(str, Enum):
     NORMAL = "NORMAL"            # Within optimal range
 
 
+class KeyInsight(BaseModel):
+    insight_type: Literal["POSITIVE", "NEGATIVE", "NEUTRAL"]
+    description: str = Field(..., description="A 1-2 sentence description of a key clinical insight (e.g. praising optimal levels or noting a specific risk).")
+
+
 class CriticalFlag(BaseModel):
     parameter: str
     value: Any
@@ -38,6 +43,7 @@ class SubAgentOutput(BaseModel):
     critical_flags: list[CriticalFlag]
     cross_parameter_patterns: list[str]  # e.g. ["Iron-Thalassaemia disambiguation triggered"]
     narrative_summary: str       # 3-5 sentence plain-English summary
+    key_insights: list[KeyInsight] = Field(default_factory=list, description="Key insights highlighting both POSITIVE (good/optimal) and NEGATIVE (bad/abnormal) findings.")
     intervention_list: list[str] # Prioritized action items
     requires_domain_interaction: list[str]  # Which other sub-agents to cross-ref
     metadata: dict = Field(default_factory=dict)
